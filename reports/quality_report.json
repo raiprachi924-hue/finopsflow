@@ -1,0 +1,119 @@
+{
+  "summary": {
+    "rows_in": 100000,
+    "rows_kept": 99303,
+    "rows_quarantined": 697,
+    "seconds": 5.59,
+    "lenient": false,
+    "input": "data/raw/focus_sample_100000.csv.gz"
+  },
+  "auto_fixes": {
+    "standardized_spelling:ChargeCategory": 2,
+    "standardized_spelling:ChargeFrequency": 683,
+    "standardized_spelling:PricingCategory": 2,
+    "standardized_spelling:ServiceCategory": 7
+  },
+  "rule_violations": {
+    "null:BillingCurrency": {
+      "severity": "ERROR",
+      "description": "mandatory column BillingCurrency is empty",
+      "rows": 4
+    },
+    "null:ChargeDescription": {
+      "severity": "ERROR",
+      "description": "mandatory column ChargeDescription is empty",
+      "rows": 1
+    },
+    "null:ContractedCost": {
+      "severity": "ERROR",
+      "description": "mandatory column ContractedCost is empty",
+      "rows": 683
+    },
+    "null:InvoiceIssuerName": {
+      "severity": "ERROR",
+      "description": "mandatory column InvoiceIssuerName is empty",
+      "rows": 2
+    },
+    "null:ListCost": {
+      "severity": "ERROR",
+      "description": "mandatory column ListCost is empty",
+      "rows": 6
+    },
+    "null:PublisherName": {
+      "severity": "ERROR",
+      "description": "mandatory column PublisherName is empty",
+      "rows": 12
+    },
+    "null:ServiceCategory": {
+      "severity": "ERROR",
+      "description": "mandatory column ServiceCategory is empty",
+      "rows": 27
+    },
+    "enum:ServiceCategory": {
+      "severity": "ERROR",
+      "description": "ServiceCategory not in the allowed FOCUS values",
+      "rows": 2
+    },
+    "consistency:negative_usage_cost": {
+      "severity": "WARN",
+      "description": "Usage charge with negative EffectiveCost",
+      "rows": 1509
+    },
+    "consistency:charge_outside_billing_period": {
+      "severity": "WARN",
+      "description": "Charge period lies outside the billing period",
+      "rows": 37
+    }
+  },
+  "quarantined_by_provider_and_reason": [
+    {
+      "provider": "Oracle",
+      "reasons": "null:ContractedCost",
+      "rows": 647
+    },
+    {
+      "provider": "Oracle",
+      "reasons": "null:ContractedCost;null:ServiceCategory",
+      "rows": 26
+    },
+    {
+      "provider": "Microsoft",
+      "reasons": "null:PublisherName",
+      "rows": 11
+    },
+    {
+      "provider": "Oracle",
+      "reasons": "null:ContractedCost;null:ListCost",
+      "rows": 6
+    },
+    {
+      "provider": "Oracle",
+      "reasons": "null:BillingCurrency;null:ContractedCost",
+      "rows": 3
+    },
+    {
+      "provider": "Google Cloud",
+      "reasons": "null:InvoiceIssuerName;enum:ServiceCategory",
+      "rows": 2
+    },
+    {
+      "provider": "Oracle",
+      "reasons": "null:BillingCurrency;null:ContractedCost;null:ServiceCategory",
+      "rows": 1
+    },
+    {
+      "provider": "Microsoft",
+      "reasons": "null:ChargeDescription;null:PublisherName",
+      "rows": 1
+    }
+  ],
+  "effective_cost_kept_by_provider": {
+    "AWS": 304.32,
+    "Microsoft": 567.22
+  },
+  "effective_cost_quarantined_by_provider": {
+    "Oracle": 23.0,
+    "Google Cloud": 0.0,
+    "Microsoft": 20.06
+  }
+}
