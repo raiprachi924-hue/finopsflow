@@ -1,0 +1,8 @@
+query_name,runs,result_rows,min_time_ms,max_time_ms,avg_time_ms
+Provider Analysis,5,2,7.493,10.661,8.563
+Service Analysis,5,82,11.353,12.299,11.953
+Monthly Analysis,5,2,13.782,15.665,14.404
+Slice Operation,5,50,10.275,11.233,10.678
+Dice Operation,5,45,11.644,15.018,13.197
+Roll-up Operation,5,6,21.357,34.588,26.639
+Drill-down Operation,5,29326,107.454,293.345,160.156

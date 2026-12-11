@@ -1,0 +1,4 @@
+ProviderName,BillingCurrency,month,total_cost
+AWS,USD,2024-09-01 00:00:00+05:30,371.12
+Microsoft,USD,2024-09-01 00:00:00+05:30,567.22
+AWS,USD,2024-10-01 00:00:00+05:30,-66.8

@@ -1,0 +1,11 @@
+ProviderName,ServiceName,BillingCurrency,total_records,total_cost
+AWS,Amazon Elastic Compute Cloud,USD,53025,214.0
+Microsoft,Virtual Machines,USD,319,168.24
+Microsoft,Azure SQL Database,USD,39,149.04
+Microsoft,SQL Database,USD,14,108.73
+AWS,Datadog,USD,7,40.32
+Microsoft,Azure App Service,USD,49,35.98
+Microsoft,Azure Synapse Analytics,USD,17,30.25
+AWS,AmazonCloudWatch,USD,7055,23.0
+Microsoft,Microsoft.Fabric,USD,5,19.28
+Microsoft,Storage Accounts,USD,3159,17.46

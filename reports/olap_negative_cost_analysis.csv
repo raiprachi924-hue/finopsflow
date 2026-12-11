@@ -1,0 +1,3 @@
+ProviderName,ChargeCategory,ChargeClass,BillingCurrency,total_records,negative_cost
+AWS,Credit,,USD,87,-1189.0
+Microsoft,Usage,,USD,1509,-215.62

@@ -1,0 +1,16 @@
+ServiceCategory,BillingCurrency,total_records,total_cost
+Compute,USD,42206,384.04
+Other,USD,5447,184.14
+Databases,USD,2063,153.15
+Management and Governance,USD,9176,37.75
+Web,USD,47,35.98
+Storage,USD,18972,26.63
+Analytics,USD,68,19.28
+Networking,USD,17351,14.85
+Developer Tools,USD,13,10.0
+AI and Machine Learning,USD,855,5.05
+Security,USD,251,0.67
+Identity,USD,572,0.0
+Migration,USD,1,0.0
+Business Applications,USD,72,0.0
+Integration,USD,2209,0.0

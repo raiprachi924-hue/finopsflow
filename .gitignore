@@ -1,0 +1,14 @@
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+
+# Generated database
+/database/
+
+# Local inspection script
+/check_data.py

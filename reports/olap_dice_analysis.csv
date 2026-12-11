@@ -1,0 +1,46 @@
+ProviderName,ServiceCategory,ServiceName,RegionName,BillingCurrency,total_records,total_cost
+AWS,Compute,Amazon Elastic Compute Cloud,US East (N. Virginia),USD,13180,140.0
+AWS,Compute,Amazon Elastic Compute Cloud,EU (Frankfurt),USD,1366,31.0
+AWS,Compute,Amazon Elastic Compute Cloud,Asia Pacific (Singapore),USD,491,30.0
+AWS,Compute,Amazon Elastic Compute Cloud,US West (Oregon),USD,6378,13.0
+AWS,Compute,Amazon Elastic Compute Cloud,Africa (Cape Town),USD,32,3.0
+AWS,Compute,Amazon Lightsail,Global,USD,2,0.0
+AWS,Compute,AWS Step Functions,EU (Paris),USD,13,0.0
+AWS,Compute,AWS Lambda,External,USD,11,0.0
+AWS,Compute,Amazon Elastic Compute Cloud,,USD,2,0.0
+AWS,Compute,AWS Step Functions,EU (Ireland),USD,6,0.0
+AWS,Compute,AWS Step Functions,EU (Frankfurt),USD,11,0.0
+AWS,Compute,AWS Lambda,EU (Ireland),USD,1,0.0
+AWS,Compute,Amazon Elastic Compute Cloud,EU (Stockholm),USD,102,0.0
+AWS,Compute,AWS Step Functions,US East (Ohio),USD,9,0.0
+AWS,Compute,Savings Plans for AWS Compute usage,Any,USD,3,0.0
+AWS,Compute,Amazon Elastic Container Registry Public,US East (N. Virginia),USD,38,0.0
+AWS,Compute,AWS Step Functions,Africa (Cape Town),USD,10,0.0
+AWS,Compute,AWS Step Functions,Asia Pacific (Singapore),USD,12,0.0
+AWS,Compute,AWS Step Functions,Canada (Central),USD,4,0.0
+AWS,Compute,AWS Step Functions,Asia Pacific (Seoul),USD,10,0.0
+AWS,Compute,AWS Step Functions,Asia Pacific (Osaka),USD,2,0.0
+AWS,Compute,AWS Step Functions,US West (Oregon),USD,103,0.0
+AWS,Compute,AWS Step Functions,South America (Sao Paulo),USD,9,0.0
+AWS,Compute,AWS Step Functions,Asia Pacific (Tokyo),USD,6,0.0
+AWS,Compute,AWS Lambda,EU (London),USD,1,0.0
+AWS,Compute,Amazon Elastic Compute Cloud,EU (Paris),USD,96,0.0
+AWS,Compute,Amazon Elastic Compute Cloud,Asia Pacific (Mumbai),USD,809,0.0
+AWS,Compute,AWS Step Functions,US West (N. California),USD,2,0.0
+AWS,Compute,AWS Step Functions,EU (Stockholm),USD,6,0.0
+AWS,Compute,Amazon Elastic Compute Cloud,US East (Ohio),USD,1080,0.0
+AWS,Compute,AWS Step Functions,Asia Pacific (Sydney),USD,13,0.0
+AWS,Compute,Amazon Elastic Compute Cloud,Asia Pacific (Sydney),USD,77,0.0
+AWS,Compute,Amazon Elastic Compute Cloud,South America (Sao Paulo),USD,113,0.0
+AWS,Compute,Amazon Elastic Compute Cloud,EU (London),USD,374,0.0
+AWS,Compute,AWS Lambda,US East (Ohio),USD,114,0.0
+AWS,Compute,AWS Step Functions,EU (London),USD,11,0.0
+AWS,Compute,Amazon Lightsail,EU (Frankfurt),USD,5,0.0
+AWS,Compute,AWS Lambda,US West (N. California),USD,10,0.0
+AWS,Compute,Amazon Elastic Compute Cloud,EU (Ireland),USD,39,0.0
+AWS,Compute,AWS Lambda,US West (Oregon),USD,694,0.0
+AWS,Compute,Amazon Elastic Compute Cloud,US West (N. California),USD,110,0.0
+AWS,Compute,Amazon Elastic Compute Cloud,External,USD,15390,0.0
+AWS,Compute,Amazon Elastic Compute Cloud,Asia Pacific (Tokyo),USD,771,0.0
+AWS,Compute,AWS Step Functions,Asia Pacific (Mumbai),USD,15,0.0
+AWS,Compute,AWS Lambda,US East (N. Virginia),USD,203,-2.0

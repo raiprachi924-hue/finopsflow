@@ -1,0 +1,51 @@
+ProviderName,ServiceName,BillingCurrency,total_records,total_cost
+AWS,Amazon Elastic Compute Cloud,USD,53025,214.0
+AWS,Datadog,USD,7,40.32
+AWS,AmazonCloudWatch,USD,7055,23.0
+AWS,Amazon Relational Database Service,USD,1563,9.0
+AWS,Amazon Elastic File System,USD,251,8.0
+AWS,AWS Config,USD,4,6.0
+AWS,Amazon Simple Storage Service,USD,2894,4.0
+AWS,Amazon Elastic Container Service for Kubernetes,USD,76,4.0
+AWS,Elastic Load Balancing,USD,9690,3.0
+AWS,Amazon Route 53,USD,377,0.0
+AWS,Amazon DevOps Guru,USD,1,0.0
+AWS,AWS Key Management Service,USD,454,0.0
+AWS,Amazon API Gateway,USD,92,0.0
+AWS,Amazon OpenSearch Service,USD,3,0.0
+AWS,Amazon EC2 Container Registry (ECR),USD,789,0.0
+AWS,AWS X-Ray,USD,10,0.0
+AWS,Red Hat OpenShift Service on AWS,USD,10,0.0
+AWS,AWS CloudTrail,USD,952,0.0
+AWS,Amazon GuardDuty,USD,103,0.0
+AWS,Amazon Redshift,USD,2,0.0
+AWS,AWS Secrets Manager,USD,118,0.0
+AWS,Amazon QuickSight,USD,4,0.0
+AWS,AWS Transfer Family,USD,1,0.0
+AWS,AWS Security Hub,USD,35,0.0
+AWS,AWS Backup,USD,46,0.0
+AWS,Amazon WorkDocs,USD,2,0.0
+AWS,Amazon Glacier,USD,1,0.0
+AWS,Amazon Simple Queue Service,USD,1551,0.0
+AWS,Amazon Location Service,USD,4,0.0
+AWS,AWS Glue,USD,53,0.0
+AWS,Amazon Elastic Container Registry Public,USD,38,0.0
+AWS,AWS CloudFormation,USD,2,0.0
+AWS,AWS Step Functions,USD,242,0.0
+AWS,Amazon ElastiCache,USD,42,0.0
+AWS,AWS App Runner,USD,6,0.0
+AWS,AmazonWorkMail,USD,2,0.0
+AWS,Amazon DocumentDB (with MongoDB compatibility),USD,7,0.0
+AWS,Savings Plans for AWS Compute usage,USD,3,0.0
+AWS,CloudWatch Events,USD,94,0.0
+AWS,AWS WAF,USD,44,0.0
+AWS,Amazon Elastic Container Service,USD,4480,0.0
+AWS,Amazon Simple Email Service,USD,68,0.0
+AWS,AWS Data Transfer,USD,50,0.0
+AWS,AWS Systems Manager,USD,1144,0.0
+AWS,Amazon DynamoDB,USD,399,0.0
+AWS,Amazon Lightsail,USD,7,0.0
+AWS,Amazon Simple Notification Service,USD,521,0.0
+AWS,AWS Lambda,USD,1034,-2.0
+AWS,Amazon Virtual Private Cloud,USD,5959,-2.0
+AWS,Amazon CloudFront,USD,1036,-3.0

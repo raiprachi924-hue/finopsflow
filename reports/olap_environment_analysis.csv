@@ -1,0 +1,4 @@
+environment,BillingCurrency,total_records,total_cost
+dev,USD,40467,1365.0
+prod,USD,22614,70.0
+Untagged,USD,36222,-563.46

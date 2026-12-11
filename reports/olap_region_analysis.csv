@@ -1,0 +1,64 @@
+ProviderName,RegionName,BillingCurrency,total_records,total_cost
+Microsoft,West US 2,USD,239,298.75
+AWS,US East (N. Virginia),USD,22027,164.0
+Microsoft,East US,USD,2563,94.6
+Microsoft,East US 2,USD,1041,52.67
+AWS,,USD,400,40.32
+AWS,EU (Frankfurt),USD,3549,36.0
+Microsoft,South Central US,USD,63,35.59
+AWS,Asia Pacific (Singapore),USD,1267,35.0
+AWS,US West (Oregon),USD,31565,29.0
+Microsoft,West US,USD,326,23.64
+Microsoft,West Central US,USD,10,19.2
+Microsoft,Central US,USD,323,13.96
+Microsoft,Canada Central,USD,24,10.66
+Microsoft,France Central,USD,11,7.64
+Microsoft,UK South,USD,1,4.7
+AWS,Asia Pacific,USD,103,4.0
+AWS,US East (Ohio),USD,3371,3.0
+AWS,Africa (Cape Town),USD,154,3.0
+AWS,United States,USD,289,3.0
+Microsoft,UK West,USD,61,1.46
+Microsoft,East Asia,USD,43,1.25
+Microsoft,North Central US,USD,43,1.04
+AWS,Europe,USD,273,1.0
+Microsoft,North Europe,USD,23,0.97
+Microsoft,Global,USD,57,0.68
+Microsoft,Canada East,USD,39,0.62
+Microsoft,Korea Central,USD,5,0.17
+AWS,EU (Milan),USD,4,0.0
+AWS,Middle East (Bahrain),USD,5,0.0
+AWS,Asia Pacific (Hyderabad),USD,2,0.0
+AWS,Asia Pacific (Seoul),USD,195,0.0
+AWS,Asia Pacific (Tokyo),USD,2006,0.0
+AWS,Asia Pacific (Hong Kong),USD,2,0.0
+AWS,External,USD,21195,0.0
+AWS,EU (Paris),USD,427,0.0
+AWS,Global,USD,2,0.0
+AWS,Canada (Central),USD,177,0.0
+Microsoft,Brazil South,USD,3,0.0
+AWS,Europe (Zurich),USD,18,0.0
+AWS,Europe (Spain),USD,1,0.0
+AWS,Any,USD,79,0.0
+AWS,Asia Pacific (Sydney),USD,993,0.0
+AWS,South America (Sao Paulo),USD,541,0.0
+AWS,EU (Stockholm),USD,835,0.0
+AWS,Middle East,USD,16,0.0
+Microsoft,Norway East,USD,1,0.0
+AWS,Middle East (UAE),USD,10,0.0
+AWS,Asia Pacific (Melbourne),USD,2,0.0
+Microsoft,West Europe,USD,19,0.0
+AWS,EU (London),USD,1044,0.0
+AWS,Asia Pacific (Mumbai),USD,1970,0.0
+AWS,Asia Pacific (Jakarta),USD,5,0.0
+AWS,India,USD,54,0.0
+AWS,Australia,USD,51,0.0
+AWS,South Africa,USD,13,0.0
+Microsoft,East US 2 EUAP,USD,5,0.0
+AWS,EU (Ireland),USD,698,0.0
+AWS,Asia Pacific (Osaka),USD,192,0.0
+AWS,Canada,USD,36,0.0
+Microsoft,Southeast Asia,USD,52,-0.38
+AWS,South America,USD,31,-1.0
+AWS,US West (N. California),USD,658,-3.0
+AWS,Japan,USD,91,-10.0

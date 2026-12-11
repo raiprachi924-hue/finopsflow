@@ -1,0 +1,7 @@
+BillingCurrency,year,quarter,month,aggregation_level,total_records,total_cost
+USD,2024,3,9,Monthly,98255,938.34
+USD,2024,3,,Quarterly,98255,938.34
+USD,2024,4,10,Monthly,1048,-66.8
+USD,2024,4,,Quarterly,1048,-66.8
+USD,2024,,,Yearly,99303,871.54
+USD,,,,Grand Total,99303,871.54
