@@ -1,0 +1,2 @@
+BillingCurrency,charge_lines,total_effective_cost,gross_charges,credits_and_negative_adjustments,total_billed_cost,total_list_cost
+USD,99303,871.54,2276.16,-1404.62,1400.82,1441.5

@@ -1,0 +1,83 @@
+ProviderName,ServiceName,service_categories,effective_cost,pct_of_total,charge_lines
+AWS,Amazon Elastic Compute Cloud,Compute | Storage,214.0,24.55,53025
+Microsoft,Virtual Machines,Compute,168.24,19.3,319
+Microsoft,Azure SQL Database,Databases,149.04,17.1,39
+Microsoft,SQL Database,Other,108.73,12.48,14
+AWS,Datadog,Other,40.32,4.63,7
+Microsoft,Azure App Service,Web | Other,35.98,4.13,49
+Microsoft,Azure Synapse Analytics,Analytics | Other,30.25,3.47,17
+AWS,AmazonCloudWatch,Management and Governance,23.0,2.64,7055
+Microsoft,Microsoft.Fabric,Analytics,19.28,2.21,5
+Microsoft,Storage Accounts,Storage,17.46,2.0,3159
+Microsoft,Virtual Network,Networking | Other,13.09,1.5,89
+Microsoft,Azure Load Testing,Developer Tools,10.0,1.15,1
+AWS,Amazon Relational Database Service,Databases,9.0,1.03,1563
+Microsoft,Azure Monitor,Management and Governance,8.75,1.0,19
+Microsoft,Azure Kubernetes Service,Compute,8.36,0.96,19
+AWS,Amazon Elastic File System,Storage,8.0,0.92,251
+AWS,AWS Config,Management and Governance,6.0,0.69,4
+Microsoft,Azure Machine Learning,AI and Machine Learning,5.05,0.58,855
+Microsoft,Azure Container Instances,Compute,5.02,0.58,7
+Microsoft,Azure ExpressRoute,Networking,4.19,0.48,1
+AWS,Amazon Elastic Container Service for Kubernetes,Other,4.0,0.46,76
+AWS,Amazon Simple Storage Service,Storage,4.0,0.46,2894
+AWS,Elastic Load Balancing,Networking,3.0,0.34,9690
+Microsoft,Azure Private Link,Networking,1.85,0.21,11
+Microsoft,Microsoft Defender for Cloud,Security,0.65,0.07,7
+Microsoft,Azure Container Registry,Compute,0.17,0.02,3
+Microsoft,Azure Site Recovery,Storage,0.16,0.02,3
+Microsoft,Key Vault,Security,0.02,0.0,62
+Microsoft,Azure DNS,Networking,0.02,0.0,4
+Microsoft,Application Gateway,Networking,0.0,0.0,10
+Microsoft,Logic Apps,Integration,0.0,0.0,1
+Microsoft,Event Grid,Integration,0.0,0.0,13
+Microsoft,Azure Data Factory,Integration,0.0,0.0,28
+Microsoft,Service Bus,Integration,0.0,0.0,1
+AWS,AWS App Runner,Other,0.0,0.0,6
+AWS,AWS Backup,Storage,0.0,0.0,46
+AWS,AWS CloudFormation,Management and Governance,0.0,0.0,2
+AWS,AWS CloudTrail,Management and Governance,0.0,0.0,952
+AWS,AWS Data Transfer,Networking,0.0,0.0,50
+AWS,AWS Glue,Analytics,0.0,0.0,53
+AWS,AWS Key Management Service,Identity,0.0,0.0,454
+AWS,AWS Secrets Manager,Identity,0.0,0.0,118
+AWS,AWS Security Hub,Security,0.0,0.0,35
+AWS,AWS Step Functions,Compute,0.0,0.0,242
+AWS,AWS Systems Manager,Management and Governance,0.0,0.0,1144
+AWS,AWS Transfer Family,Migration,0.0,0.0,1
+AWS,AWS WAF,Security,0.0,0.0,44
+AWS,AWS X-Ray,Developer Tools,0.0,0.0,10
+AWS,Amazon API Gateway,Networking,0.0,0.0,92
+AWS,Amazon DevOps Guru,Developer Tools,0.0,0.0,1
+AWS,Amazon DocumentDB (with MongoDB compatibility),Databases,0.0,0.0,7
+AWS,Amazon DynamoDB,Databases,0.0,0.0,399
+AWS,Amazon EC2 Container Registry (ECR),Other,0.0,0.0,789
+AWS,Amazon ElastiCache,Databases,0.0,0.0,42
+AWS,Amazon Elastic Container Registry Public,Compute,0.0,0.0,38
+AWS,Amazon Elastic Container Service,Other,0.0,0.0,4480
+AWS,Amazon Glacier,Storage,0.0,0.0,1
+AWS,Amazon GuardDuty,Security,0.0,0.0,103
+AWS,Amazon Lightsail,Compute,0.0,0.0,7
+AWS,Amazon Location Service,Web,0.0,0.0,4
+AWS,Amazon OpenSearch Service,Databases,0.0,0.0,3
+AWS,Amazon QuickSight,Analytics,0.0,0.0,4
+AWS,Amazon Redshift,Analytics,0.0,0.0,2
+AWS,Amazon Route 53,Networking,0.0,0.0,377
+AWS,Amazon Simple Email Service,Business Applications,0.0,0.0,68
+AWS,Amazon Simple Notification Service,Integration,0.0,0.0,521
+AWS,Amazon Simple Queue Service,Integration,0.0,0.0,1551
+AWS,Amazon WorkDocs,Business Applications,0.0,0.0,2
+AWS,AmazonWorkMail,Business Applications,0.0,0.0,2
+Microsoft,App Configuration,Developer Tools,0.0,0.0,1
+Microsoft,Azure File Sync,Storage,0.0,0.0,3
+AWS,CloudWatch Events,Integration,0.0,0.0,94
+AWS,Red Hat OpenShift Service on AWS,Other,0.0,0.0,10
+Microsoft,SQL Managed Instance,Other,0.0,0.0,4
+AWS,Savings Plans for AWS Compute usage,Compute,0.0,0.0,3
+Microsoft,Azure Data Factory v2,Other,-0.04,-0.01,20
+Microsoft,Load Balancer,Networking | Other,-1.39,-0.16,54
+AWS,AWS Lambda,Compute,-2.0,-0.23,1034
+AWS,Amazon Virtual Private Cloud,Networking,-2.0,-0.23,5959
+AWS,Amazon CloudFront,Networking,-3.0,-0.34,1036
+Microsoft,Azure DB for MySQL,Databases,-4.89,-0.56,10
+Microsoft,Virtual Machine Scale Sets,Compute,-12.75,-1.46,124

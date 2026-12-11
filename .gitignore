@@ -9,6 +9,10 @@ venv/
 
 # Generated database
 /database/
+*.duckdb.wal
+
+# Generated logs
+outputs/*.log
 
 # Local inspection script
 /check_data.py

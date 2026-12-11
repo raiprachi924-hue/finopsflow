@@ -1,0 +1,11 @@
+ProviderName,ServiceName,effective_cost,pct_of_provider,rank_in_provider
+AWS,Amazon Elastic Compute Cloud,214.0,70.32,1
+AWS,Datadog,40.32,13.25,2
+AWS,AmazonCloudWatch,23.0,7.56,3
+AWS,Amazon Relational Database Service,9.0,2.96,4
+AWS,Amazon Elastic File System,8.0,2.63,5
+Microsoft,Virtual Machines,168.24,29.66,1
+Microsoft,Azure SQL Database,149.04,26.28,2
+Microsoft,SQL Database,108.73,19.17,3
+Microsoft,Azure App Service,35.98,6.34,4
+Microsoft,Azure Synapse Analytics,30.25,5.33,5

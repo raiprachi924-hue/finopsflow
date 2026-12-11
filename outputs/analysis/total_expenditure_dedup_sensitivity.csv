@@ -1,0 +1,4 @@
+basis,charge_lines,total_effective_cost
+as delivered (all rows),99303,871.54
+excluding flagged duplicates,98301,866.97
+difference (flagged duplicates),1002,4.58

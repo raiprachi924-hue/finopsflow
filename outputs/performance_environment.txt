@@ -1,0 +1,1 @@
+duckdb 1.5.6, python 3.10.13, Darwin arm64, 8 logical CPUs, dataset 99,303 fact rows, db file 23.9 MB

@@ -1,0 +1,16 @@
+ServiceCategory,effective_cost,pct_of_total
+Compute,384.04,44.06
+Other,184.14,21.13
+Databases,153.15,17.57
+Management and Governance,37.75,4.33
+Web,35.98,4.13
+Storage,26.63,3.05
+Analytics,19.28,2.21
+Networking,14.85,1.7
+Developer Tools,10.0,1.15
+AI and Machine Learning,5.05,0.58
+Security,0.67,0.08
+Integration,0.0,0.0
+Identity,0.0,0.0
+Business Applications,0.0,0.0
+Migration,0.0,0.0

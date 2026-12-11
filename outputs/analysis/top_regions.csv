@@ -1,0 +1,11 @@
+ProviderName,RegionName,effective_cost
+Microsoft,West US 2,298.75
+AWS,US East (N. Virginia),164.0
+Microsoft,East US,94.6
+Microsoft,East US 2,52.67
+AWS,(not specified),40.32
+AWS,EU (Frankfurt),36.0
+Microsoft,South Central US,35.59
+AWS,Asia Pacific (Singapore),35.0
+AWS,US West (Oregon),29.0
+Microsoft,West US,23.64
