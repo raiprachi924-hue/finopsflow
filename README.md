@@ -1,34 +1,97 @@
-# FinOpsFlow (real data) - Module 1: FOCUS Ingestion, Cleaning and Validation Engine
+# FinOpsFlow (real data)
 
-Takes the real, anonymized FOCUS 1.0 sample billing data (AWS, Microsoft, Oracle, Google)
-published by the FinOps Foundation, and produces a strictly typed, validated Parquet table
-plus a data-quality report.
+Real, anonymized FOCUS 1.0 billing sample data (FinOps Foundation) -> cleaned Parquet -> DuckDB star schema -> FinOps SQL analysis -> performance tests.
+
+* **Module 1** (`src/`): ingestion, cleaning and validation of the raw FOCUS CSV into `data/focus/` (unchanged).
+* **Module 2** (`scripts/`, `sql/`): Parquet conversion, DuckDB database, schema, analysis, benchmarks (this section).
 
 ## Setup
     python -m venv venv
-    venv\Scripts\activate          # Mac/Linux: source venv/bin/activate
+    venv\Scripts\activate            # Mac/Linux: source venv/bin/activate
     pip install -r requirements.txt
 
 ## Run
-    python -m scripts.download_data --size 100000   # optional: data/raw already contains the 100k and 1k samples
-    python -m src.pipeline                           # clean + validate -> data/focus/, reports/
-    python -m src.pipeline --lenient                 # keep rows with empty mandatory fields, flag them instead
-    python -m pytest -q                              # tests
-    python -m src.audit                              # DuckDB audit queries on the output
+    python -m scripts.run_pipeline              # everything below, in order (add --from-raw to re-run Module 1 first)
+    python -m pytest -q                         # 15 tests (Module 1 + database reconciliation against pyarrow)
 
-## Outputs
-- data/focus/focus_clean.parquet       valid rows (typed to the FOCUS schema, x_QualityFlags for warnings)
-- data/focus/focus_quarantine.parquet  rejected rows + x_RejectReasons
-- reports/quality_report.md / .json    what was fixed, what failed, per provider, cost impact
+Individual steps (each can be run alone, in this order):
+
+| Step | Command | Task |
+|---|---|---|
+| 1 | `python -m scripts.convert_to_parquet` | cleaned data -> `data/parquet/*.parquet` (schema enforced, zstd, read-back verified) |
+| 2 | `python -m scripts.create_database` | creates `database/finops.duckdb` (rebuilt fresh, so reruns never duplicate) |
+| 3 | `python -m scripts.load_parquet` | `CREATE TABLE AS SELECT` from Parquet, row counts validated |
+| 4 | `python -m scripts.create_tables` | star schema + views from `sql/schema.sql`, referential-integrity check |
+| 5-8 | `python -m scripts.cost_analysis` | runs all `sql/*.sql`, saves results to `outputs/analysis/*.csv` |
+| 9 | `python -m scripts.performance_test --runs 20` | timings -> `outputs/performance_results.csv` |
+
+Paths are all relative to the repo (`scripts/common.py`). `scripts/common.get_connection()` is the reusable DuckDB connection.
+
+## Data facts (what the dataset actually is)
+* Source: `data/raw/focus_sample_100000.csv.gz`, 100,000 rows. Module 1 kept **99,303** rows and quarantined 697 (`reports/quality_report.md`).
+* After quarantine only **AWS and Microsoft** remain: every Google Cloud and Oracle row failed mandatory-field validation (e.g. empty `ContractedCost`). Quarantined rows are loaded as `raw_focus_quarantine` for audit and are **never** counted as spend.
+* Period: charge dates 2024-09-01 to 2024-09-30 (one month), currency **USD** only. This is a small *sample* of anonymized data, so the amounts are small; they say nothing about real cloud bills.
+
+## Schema (`sql/schema.sql`) - only real FOCUS columns
+| Table | Contents |
+|---|---|
+| `dim_provider` | ProviderName, InvoiceIssuerName, PublisherName |
+| `dim_service` | ProviderName, ServiceName, ServiceCategory |
+| `dim_region` | RegionId, RegionName (missing -> label `(not specified)`) |
+| `dim_charge` | ChargeCategory, ChargeFrequency, PricingCategory |
+| `dim_date` | calendar day (UTC) of ChargePeriodStart, year, month, day name |
+| `fact_cost` | one row per charge line: EffectiveCost, BilledCost, ContractedCost, ListCost, ConsumedQuantity/Unit, PricingQuantity/Unit, resource/account ids, `is_duplicate` |
+| `v_cost` / `v_cost_dedup` | fact joined to all dimensions / same without flagged duplicates |
+| `raw_focus_clean`, `raw_focus_quarantine` | direct loads of the Parquet files |
+
+## Definitions and decisions
+* **Cost column = `EffectiveCost`** (amortized cost, net of credits/discounts; the standard FinOps spend measure). `BilledCost`, `ContractedCost`, `ListCost` are reported next to it. Currency = `BillingCurrency` (USD).
+* **NULLs**: `EffectiveCost` has none after validation; queries still `coalesce` as a safeguard. Rows with empty mandatory costs were quarantined in Module 1.
+* **Credits and negatives are included** (they are real FOCUS charges): AWS has 282 `Credit` lines totalling -1,189.00, so net spend is far below gross charges.
+* **Duplicates**: 1,002 rows are exact copies (every column equal except the source row id) of another row. They are *flagged*, not deleted, because identical hourly lines can be legitimate in billing exports and the data cannot prove they are errors. Headline figures use all rows; the dedup sensitivity is shown beside them.
+* **Services**: a service is ProviderName + ServiceName (82 services). Some are tagged with more than one ServiceCategory in the source (e.g. EC2 compute vs. EBS storage), so categories are listed, not used as a grouping key. Percentages are rounded per row, so listed values can differ from totals by a cent or two.
+
+## Results (EffectiveCost, USD, from `outputs/analysis/`)
+**Total cloud expenditure: 871.54**  (gross charges 2,276.16, credits/negative adjustments -1,404.62; BilledCost 1,400.82; ListCost 1,441.50)
+Excluding the 1,002 flagged duplicate rows: 866.97 (difference 4.58, 0.5%).
+
+| Provider | Expenditure | % of total | Charge lines |
+|---|---:|---:|---:|
+| Microsoft | 567.22 | 65.08 | 4,952 |
+| AWS | 304.32 | 34.92 | 94,351 |
+
+Service-wise (82 services; full list in `outputs/analysis/service_expenditure.csv`):
+* Most expensive: **AWS Amazon Elastic Compute Cloud, 214.00 (24.55%)**; then Microsoft Virtual Machines 168.24 (19.30%), Azure SQL Database 149.04 (17.10%), SQL Database 108.73 (12.48%), AWS Datadog 40.32 (4.63%).
+* Lowest net: **Microsoft Virtual Machine Scale Sets, -12.75 (-1.46%)** - negative because credits/adjustments exceed charges. 7 services are net negative and 46 round to 0.00. The lowest strictly positive service is Microsoft Service Bus (about 0.000002).
+* AWS net spend is low because credits offset most of it (AWS list cost 874.26 vs effective 304.32).
+* Daily spend can be negative on days when credits post (e.g. 2024-09-12: -65.86). Monthly trend has a single month (2024-09: 871.54), so there is no multi-month trend in this sample.
+
+## Performance (`outputs/performance_results.csv`)
+Environment of the recorded run: DuckDB 2.0.1, Python 3.12.3, Linux x86_64, **1 logical CPU**, 99,303 fact rows, 17.6 MB database file. Method: one fresh connection per query, first run recorded separately, then 1 warm-up and 20 timed runs; results fully fetched; wall-clock milliseconds.
+
+| Query | Rows out | First run ms | Median ms | Min ms | Max ms |
+|---|---:|---:|---:|---:|---:|
+| Total expenditure (aggregation) | 1 | 6.33 | 4.24 | 4.08 | 4.55 |
+| Provider-wise (group) | 2 | 7.62 | 5.10 | 4.21 | 7.17 |
+| Service-wise sorted (group + sort) | 82 | 7.36 | 7.44 | 5.39 | 9.92 |
+| AWS Usage charges > 0 (filter) | 1 | 5.12 | 3.77 | 2.84 | 7.37 |
+| Top regions, Usage only (filter + group + sort) | 10 | 7.23 | 4.57 | 4.18 | 6.55 |
+| Daily trend | 30 | 5.17 | 4.95 | 3.93 | 6.54 |
+| Monthly trend by provider | 2 | 9.61 | 6.06 | 5.58 | 9.98 |
+| Service share within provider (window) | 82 | 10.08 | 7.03 | 6.60 | 9.95 |
+| Spend per ResourceId, top 20 (high-cardinality group) | 20 | 18.59 | 17.33 | 12.62 | 19.43 |
+| Top 100 charge lines (sort) | 100 | 3.08 | 1.79 | 1.20 | 2.05 |
+| Spend by tag via JSON extract | 3 | 30.49 | 22.35 | 16.67 | 27.09 |
+| Provider-wise straight on the Parquet file | 2 | 3.88 | 2.72 | 2.52 | 3.82 |
+
+**What this does and does not show.** All measured queries completed in roughly 1-30 ms on a single CPU core over about 99 thousand rows. This is consistent with DuckDB being a columnar, vectorized engine that reads only the columns a query needs, which suits aggregation-heavy FinOps queries. The dataset is small, so these numbers do not establish how DuckDB scales to millions or billions of rows, and no comparison against another database was run, so no claim of being faster than anything else is made. Timings vary by machine; rerun `scripts.performance_test` on yours.
 
 ## Layout
-- src/focus_schema.py  FOCUS 1.0 columns, Arrow types, mandatory flags, allowed values
-- src/ingest.py        streaming CSV/CSV.GZ reader with exact decimal and timestamp types
-- src/clean.py         safe fixes only (whitespace, empty->null, spelling/case of allowed values)
-- src/rules.py         validation rules (ERROR = quarantine, WARN = keep and flag)
-- src/pipeline.py      orchestration, quarantine split, report writer
-- src/audit.py         DuckDB queries for the mid-project review
+    data/raw/       raw sample CSVs            data/focus/    Module 1 output (cleaned + quarantine)
+    data/parquet/   Parquet used for DuckDB    database/      finops.duckdb
+    scripts/        Module 2 pipeline          sql/           all SQL (schema + analysis)
+    outputs/        analysis CSVs, performance_results.csv, run logs
+    src/, tests/    Module 1 engine and tests  reports/       data-quality report
 
 ## Data licence
-Sample data: FinOps Foundation FOCUS-Sample-Data, CC BY 4.0
-https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS-Sample-Data
+Sample data: FinOps Foundation FOCUS-Sample-Data, CC BY 4.0 - https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS-Sample-Data

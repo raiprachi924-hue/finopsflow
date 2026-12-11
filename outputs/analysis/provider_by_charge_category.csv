@@ -1,0 +1,6 @@
+ProviderName,ChargeCategory,effective_cost,charge_lines
+AWS,Usage,1493.32,94060
+AWS,Purchase,0.0,3
+AWS,Tax,0.0,6
+AWS,Credit,-1189.0,282
+Microsoft,Usage,567.22,4952

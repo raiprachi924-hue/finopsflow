@@ -1,0 +1,11 @@
+ProviderName,ServiceName,effective_cost
+AWS,Amazon Elastic Compute Cloud,214.0
+Microsoft,Virtual Machines,168.24
+Microsoft,Azure SQL Database,149.04
+Microsoft,SQL Database,108.73
+AWS,Datadog,40.32
+Microsoft,Azure App Service,35.98
+Microsoft,Azure Synapse Analytics,30.25
+AWS,AmazonCloudWatch,23.0
+Microsoft,Microsoft.Fabric,19.28
+Microsoft,Storage Accounts,17.46
