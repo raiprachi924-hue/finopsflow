@@ -157,9 +157,17 @@ def map_aws(raw: pd.DataFrame):
     product_code = c.text("lineItem/ProductCode")
     service = product_name.fillna(product_code)
 
-    billed = c.num("lineItem/UnblendedCost").fillna(0.0).to_numpy()
-    ri_eff = c.num("reservation/EffectiveCost").fillna(0.0).to_numpy()
-    sp_eff = c.num("savingsPlan/SavingsPlanEffectiveCost").fillna(0.0).to_numpy()
+    # Preserve missing and invalid cost values for validation.
+# Genuine zero and negative costs must remain unchanged.
+
+    billed = c.num("lineItem/UnblendedCost").to_numpy()
+    ri_eff = c.num("reservation/EffectiveCost").to_numpy()
+    sp_eff = c.num("savingsPlan/SavingsPlanEffectiveCost").to_numpy()
+
+    # Treat infinite values as invalid financial data.
+    billed = np.where(np.isfinite(billed), billed, np.nan)
+    ri_eff = np.where(np.isfinite(ri_eff), ri_eff, np.nan)
+    sp_eff = np.where(np.isfinite(sp_eff), sp_eff, np.nan)
     effective = np.select(
         [isin(lt, "DiscountedUsage"), isin(lt, "SavingsPlanCoveredUsage"),
          isin(lt, "SavingsPlanNegation", "RIFee", "SavingsPlanRecurringFee", "SavingsPlanUpfrontFee")],
