@@ -15,6 +15,11 @@ import pyarrow.parquet as pq
 from .provider_detector import detect_file_provider
 from .mappings.run import map_and_validate
 from .focus_schema import OUT_SCHEMA, QUARANTINE_SCHEMA
+
+from .focus_input import map_focus
+from .pipeline import validate_table
+from .rules import build_rules
+
 from .quarantine import (
     DETAILED_QUARANTINE_SCHEMA,
     build_quarantine_details,
@@ -23,9 +28,11 @@ from .quarantine import (
 
 
 def shift_source_ids(table, offset):
-    """Convert batch-local row IDs to file-wide row IDs."""
+    """Convert batch-local row IDs into file-wide row IDs."""
 
-    index = table.schema.get_field_index("x_SourceRowId")
+    index = table.schema.get_field_index(
+        "x_SourceRowId"
+    )
 
     shifted = pc.add(
         table["x_SourceRowId"],
@@ -47,27 +54,43 @@ def process_billing_file(
     cost_basis="legacy"
 ):
 
+    # Validate batch size.
     if batch_size <= 0:
-        raise ValueError("Batch size must be greater than zero")
+        raise ValueError(
+            "Batch size must be greater than zero"
+        )
 
     input_path = Path(input_path)
 
+    # Validate input file.
     if not input_path.is_file():
         raise FileNotFoundError(
             f"Billing file not found: {input_path}"
         )
 
-    # Automatically identify the provider.
-    provider = detect_file_provider(str(input_path)).lower()
+    # Automatically detect AWS, Azure or FOCUS.
+    provider = detect_file_provider(
+        str(input_path)
+    ).lower()
 
-    if provider not in ("aws", "azure"):
+    if provider not in ("aws", "azure", "focus"):
         raise ValueError(
-            "Batch processor currently supports AWS and Azure files"
+            f"Unsupported billing provider: {provider}"
+        )
+
+    if provider != "azure" and cost_basis != "legacy":
+        raise ValueError(
+            "Azure cost basis options apply only to Azure"
         )
 
     out_dir = Path(out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
 
+    out_dir.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    # Initialize processing statistics.
     stats = {
         "provider": provider,
         "source_file": input_path.name,
@@ -90,7 +113,7 @@ def process_billing_file(
         "report": f"{provider}_batch_report.json"
     }
 
-    # Use temporary files until processing succeeds.
+    # Temporary files prevent publishing incomplete results.
     with TemporaryDirectory(dir=out_dir) as temp:
 
         temp = Path(temp)
@@ -115,6 +138,7 @@ def process_billing_file(
             ) as detail_writer
         ):
 
+            # Read billing data in smaller batches.
             with pd.read_csv(
                 input_path,
                 dtype=str,
@@ -128,18 +152,36 @@ def process_billing_file(
                     if raw_batch.empty:
                         continue
 
-                    # Use a fresh local index for every batch.
-                    raw_batch = raw_batch.reset_index(drop=True)
+                    raw_batch = raw_batch.reset_index(
+                        drop=True
+                    )
 
                     offset = stats["rows_in"]
 
-                    kept, quarantined, counts = map_and_validate(
-                        raw_batch,
-                        provider,
-                        strict_focus=strict_focus,
-                        cost_basis=cost_basis
-                    )
+                    # Existing standardized FOCUS input.
+                    if provider == "focus":
 
+                        mapped = map_focus(raw_batch)
+
+                        kept, quarantined, counts = validate_table(
+                            mapped,
+                            build_rules(
+                                strict_focus=strict_focus
+                            ),
+                            strict_schema=strict_focus
+                        )
+
+                    # Raw AWS or Azure billing input.
+                    else:
+
+                        kept, quarantined, counts = map_and_validate(
+                            raw_batch,
+                            provider,
+                            strict_focus=strict_focus,
+                            cost_basis=cost_basis
+                        )
+
+                    # Preserve original rejected records.
                     details = build_quarantine_details(
                         raw=raw_batch,
                         quarantined=quarantined,
@@ -148,8 +190,11 @@ def process_billing_file(
                         row_offset=offset
                     )
 
-                    # Prevent duplicate source IDs across batches.
-                    kept = shift_source_ids(kept, offset)
+                    # Prevent duplicate source IDs.
+                    kept = shift_source_ids(
+                        kept,
+                        offset
+                    )
 
                     quarantined = shift_source_ids(
                         quarantined,
@@ -161,25 +206,43 @@ def process_billing_file(
                         offset
                     )
 
-                    # Write each batch immediately.
+                    # Write accepted records.
                     good_writer.write_table(
                         kept.cast(OUT_SCHEMA)
                     )
 
+                    # Write rejected records.
                     bad_writer.write_table(
-                        quarantined.cast(QUARANTINE_SCHEMA)
+                        quarantined.cast(
+                            QUARANTINE_SCHEMA
+                        )
                     )
 
+                    # Write detailed quarantine records.
                     detail_writer.write_table(
-                        details.cast(DETAILED_QUARANTINE_SCHEMA)
+                        details.cast(
+                            DETAILED_QUARANTINE_SCHEMA
+                        )
                     )
 
-                    summary = summarize_quarantine(quarantined)
+                    summary = summarize_quarantine(
+                        quarantined
+                    )
 
+                    # Update batch statistics.
                     stats["batches_processed"] += 1
-                    stats["rows_in"] += len(raw_batch)
-                    stats["rows_kept"] += kept.num_rows
-                    stats["rows_quarantined"] += quarantined.num_rows
+
+                    stats["rows_in"] += len(
+                        raw_batch
+                    )
+
+                    stats["rows_kept"] += (
+                        kept.num_rows
+                    )
+
+                    stats["rows_quarantined"] += (
+                        quarantined.num_rows
+                    )
 
                     reason_counts.update(
                         summary["reason_counts"]
@@ -187,16 +250,25 @@ def process_billing_file(
 
                     rule_counts.update(counts)
 
-        # Ensure no source records disappeared.
+        # Verify that no source rows disappeared.
         if (
             stats["rows_in"]
             != stats["rows_kept"] + stats["rows_quarantined"]
         ):
-            raise ValueError("Batch row reconciliation failed")
 
-        stats["rejection_reasons"] = dict(reason_counts)
-        stats["rule_violations"] = dict(rule_counts)
+            raise ValueError(
+                "Batch row reconciliation failed"
+            )
 
+        stats["rejection_reasons"] = dict(
+            reason_counts
+        )
+
+        stats["rule_violations"] = dict(
+            rule_counts
+        )
+
+        # Save the processing report.
         (temp / filenames["report"]).write_text(
             json.dumps(stats, indent=2),
             encoding="utf-8"
@@ -214,9 +286,14 @@ def process_billing_file(
 
 def main():
 
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(
+        description="FinOpsFlow billing batch processor"
+    )
 
-    parser.add_argument("--input", required=True)
+    parser.add_argument(
+        "--input",
+        required=True
+    )
 
     parser.add_argument(
         "--out-dir",
@@ -243,6 +320,7 @@ def main():
     args = parser.parse_args()
 
     try:
+
         stats = process_billing_file(
             input_path=args.input,
             out_dir=args.out_dir,
