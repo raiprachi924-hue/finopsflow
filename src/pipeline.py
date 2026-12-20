@@ -26,8 +26,19 @@ def _join(parts):
     return pc.if_else(pc.equal(joined, ""), pa.scalar(None, pa.string()), joined)
 
 
-def validate_table(t: pa.Table, rules):
-    """Returns (kept_table, quarantine_table, per-rule violation counts)."""
+def validate_table(t: pa.Table, rules, strict_schema=False):
+    """Validate FOCUS schema and separate invalid billing records."""
+
+    if strict_schema:
+        if not t.schema.equals(
+            OUT_SCHEMA,
+            check_metadata=False
+        ):
+            raise ValueError(
+                "Invalid FOCUS Arrow schema: "
+                "expected OUT_SCHEMA"
+            )
+        err_parts, warn_parts, counts = [], [], {}
     err_parts, warn_parts, counts = [], [], {}
     null_s = pa.scalar(None, pa.string())
     for r in rules:
