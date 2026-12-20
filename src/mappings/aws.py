@@ -146,7 +146,7 @@ def _tags(raw: pd.DataFrame, c: Cols) -> pd.Series:
     return pd.Series(out, index=raw.index, dtype="string")
 
 
-def map_aws(raw: pd.DataFrame):
+def map_aws(raw: pd.DataFrame, strict_commitments=False):
     """Convert a raw AWS CUR DataFrame to an Arrow table with the project's FOCUS schema."""
     c = Cols(raw)
     c.require("AWS", *REQUIRED)
@@ -174,6 +174,51 @@ def map_aws(raw: pd.DataFrame):
         [ri_eff, sp_eff, 0.0], default=billed)
 
     rate = c.num("lineItem/UnblendedRate")
+    if strict_commitments:
+
+        ri_unused = (
+            c.num(
+                "reservation/UnusedAmortizedUpfrontFeeForBillingPeriod"
+            ).to_numpy()
+            +
+            c.num(
+                "reservation/UnusedRecurringFee"
+            ).to_numpy()
+        )
+
+        sp_unused = (
+            c.num(
+                "savingsPlan/TotalCommitmentToDate"
+            ).to_numpy()
+            -
+            c.num(
+                "savingsPlan/UsedCommitment"
+            ).to_numpy()
+        )
+
+        unresolved_ri = (
+            isin(lt, "RIFee")
+            & (
+                ~np.isfinite(ri_unused)
+                | (ri_unused != 0)
+            )
+        )
+
+        unresolved_sp = (
+            isin(lt, "SavingsPlanRecurringFee")
+            & (
+                ~np.isfinite(sp_unused)
+                | (sp_unused != 0)
+            )
+        )
+
+        # Quarantine commitment costs that cannot yet
+        # be allocated safely in the current row model.
+        effective = np.where(
+            unresolved_ri | unresolved_sp,
+            np.nan,
+            effective
+        )
     amount = c.num("lineItem/UsageAmount")
     usage_like = isin(lt, *USAGE_LIKE)
     priced = isin(lt, "Usage", "DiscountedUsage", "SavingsPlanCoveredUsage")

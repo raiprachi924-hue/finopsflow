@@ -46,7 +46,10 @@ def map_and_validate(
                 "Azure cost basis options apply only to Azure"
             )
 
-        table = MAPPERS[provider](raw)
+        table = MAPPERS[provider](
+            raw,
+            strict_commitments=strict_focus
+        )
 
     rules = build_rules(
         lenient=lenient,
