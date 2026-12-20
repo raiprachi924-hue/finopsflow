@@ -132,7 +132,7 @@ def _tags(v):
     return json.dumps(d) if isinstance(d, dict) and d else None
 
 
-def map_azure(raw: pd.DataFrame):
+def map_azure(raw: pd.DataFrame, cost_basis="legacy"):
     """Convert a raw Azure cost-details DataFrame to an Arrow table with the project's FOCUS schema."""
     c = Cols(raw)
     for req in REQUIRED:
@@ -144,7 +144,11 @@ def map_azure(raw: pd.DataFrame):
     charge_type = c.text("chargeType")
     pricing_model = c.text("pricingModel")
     qty = c.num("quantity")
-    billed = c.num("costInBillingCurrency").fillna(0.0).to_numpy()
+    # Preserve missing and invalid Azure costs for validation.
+    billed = c.num("costInBillingCurrency").to_numpy()
+
+    # Reject infinite financial values.
+    billed = np.where(np.isfinite(billed), billed, np.nan)
 
     payg = c.num("payGPrice")
     unit_price = c.num("unitPrice")
@@ -153,8 +157,53 @@ def map_azure(raw: pd.DataFrame):
     contracted = np.where((unit_price.fillna(0) > 0).to_numpy() & qty.notna().to_numpy(),
                           qty.fillna(0).to_numpy() * unit_price.fillna(0).to_numpy(), billed)
     commitment_purchase = isin(charge_type, "Purchase") & isin(pricing_model, "Reservation", "SavingsPlan")
-    effective = np.where(commitment_purchase, 0.0, billed)
+    # Preserve invalid costs even on commitment purchase rows.
+    effective = np.where(
+        commitment_purchase & np.isfinite(billed),
+        0.0,
+        billed
+    )
+    # Validate the Azure export cost basis.
+    if cost_basis not in ("legacy", "actual", "amortized"):
+        raise ValueError(
+            "Invalid Azure cost basis. "
+            "Use legacy, actual or amortized."
+        )
 
+    commitment_related = (
+        isin(pricing_model, "Reservation", "SavingsPlan")
+        | isin(
+            charge_type,
+            "UnusedReservation",
+            "UnusedSavingsPlan"
+        )
+    )
+
+    if cost_basis == "actual":
+        # The actual export does not provide the allocated
+        # effective cost for commitment-covered usage.
+        effective = np.where(
+            commitment_related & ~commitment_purchase,
+            np.nan,
+            effective
+        )
+
+    elif cost_basis == "amortized":
+        # Preserve the amortized cost before removing
+        # unverified invoice costs.
+        effective = np.where(
+            commitment_purchase,
+            np.nan,
+            billed
+        )
+
+        # An amortized commitment amount must not be
+        # automatically treated as an invoice charge.
+        billed = np.where(
+            commitment_related,
+            np.nan,
+            billed
+        )
     day = c.time("date").dt.normalize()
     bp_end = c.time("billingPeriodEndDate") + pd.Timedelta(days=1)
 
