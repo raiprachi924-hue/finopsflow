@@ -214,7 +214,7 @@ def map_aws(raw: pd.DataFrame):
         "BilledCost": billed,
         "BillingAccountId": payer,
         "BillingAccountName": c.text("bill/PayerAccountName"),
-        "BillingCurrency": c.text("lineItem/CurrencyCode"),
+        "BillingCurrency": c.text("lineItem/CurrencyCode").str.upper(),
         "BillingPeriodEnd": c.time("bill/BillingPeriodEndDate"),
         "BillingPeriodStart": c.time("bill/BillingPeriodStartDate"),
         "ChargeCategory": lookup(lt, CATEGORY),

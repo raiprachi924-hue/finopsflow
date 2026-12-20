@@ -236,7 +236,7 @@ def map_azure(raw: pd.DataFrame, cost_basis="legacy"):
         "BilledCost": billed,
         "BillingAccountId": c.text("billingAccountId"),
         "BillingAccountName": c.text("billingAccountName"),
-        "BillingCurrency": c.text("billingCurrencyCode", "billingCurrency"),
+        "BillingCurrency": c.text("billingCurrencyCode", "billingCurrency").str.upper(),
         "BillingPeriodEnd": bp_end,
         "BillingPeriodStart": c.time("billingPeriodStartDate"),
         "ChargeCategory": lookup(charge_type, CATEGORY),

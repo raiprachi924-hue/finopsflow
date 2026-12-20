@@ -5,7 +5,15 @@ ERROR rows are quarantined. WARN rows are kept and tagged in x_QualityFlags.
 from typing import Callable, NamedTuple
 import pyarrow as pa
 import pyarrow.compute as pc
+import pycountry
 from .focus_schema import MANDATORY, ENUMS
+ISO_CURRENCIES = pa.array(
+    sorted({
+        currency.alpha_3
+        for currency in pycountry.currencies
+    }),
+    type=pa.string()
+)
 
 
 class Rule(NamedTuple):
@@ -35,9 +43,22 @@ def build_rules(lenient: bool = False) -> list:
              lambda t: _f(pc.less_equal(t["ChargePeriodEnd"], t["ChargePeriodStart"]))),
         Rule("period:billing_end_before_start", "ERROR", "BillingPeriodEnd <= BillingPeriodStart",
              lambda t: _f(pc.less_equal(t["BillingPeriodEnd"], t["BillingPeriodStart"]))),
-        Rule("format:currency_not_iso", "ERROR", "BillingCurrency is not a 3-letter uppercase code",
-             lambda t: _f(pc.and_(pc.is_valid(t["BillingCurrency"]),
-                                  pc.invert(pc.match_substring_regex(t["BillingCurrency"], "^[A-Z]{3}$"))))),
+                Rule(
+            "format:currency_not_iso",
+            "ERROR",
+            "BillingCurrency is not a valid ISO 4217 code",
+            lambda t: _f(
+                pc.and_(
+                    pc.is_valid(t["BillingCurrency"]),
+                    pc.invert(
+                        pc.is_in(
+                            t["BillingCurrency"],
+                            value_set=ISO_CURRENCIES
+                        )
+                    )
+                )
+            )
+        ),
         Rule("consistency:commitment_without_category", "WARN",
              "CommitmentDiscountId set but CommitmentDiscountCategory empty",
              lambda t: _f(pc.and_(pc.is_valid(t["CommitmentDiscountId"]), pc.is_null(t["CommitmentDiscountCategory"])))),
