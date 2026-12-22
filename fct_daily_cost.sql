@@ -1,5 +1,9 @@
 {{ config(materialized='table') }}
 
+-- Grain: one row per charge date and billing currency.
+-- Keep currency in the grain so costs in different currencies
+-- are never added together.
+
 select
     charge_date,
     billing_currency,
@@ -7,4 +11,6 @@ select
     sum(effective_cost)::decimal(18, 2) as total_effective_cost,
     avg(effective_cost)::decimal(18, 6) as average_line_cost
 from {{ ref('stg_focus_billing') }}
-group by charge_date, billing_currency
+group by
+    charge_date,
+    billing_currency
