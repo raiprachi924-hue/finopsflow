@@ -1,0 +1,15 @@
+name: finopsflow_member3
+version: '1.0.0'
+config-version: 2
+profile: finopsflow_member3
+
+model-paths: ["models"]
+test-paths: ["tests"]
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  finopsflow_member3:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
