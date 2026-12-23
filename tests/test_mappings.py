@@ -209,3 +209,25 @@ def test_mapped_vocabulary_matches_real_sample_data(aws_df, az_df):
         assert got <= seen or provider == "Microsoft" and got <= {("Usage", "Usage-Based"), ("Tax", "One-Time")}, (provider, got - seen)
         assert provider in set(real.ProviderName)
     assert set(real[real.ProviderName == "Microsoft"].InvoiceIssuerName) == {"Microsoft"}
+    
+    
+    # ---------- extra edge cases ----------
+def test_aws_empty_tag_columns_give_empty_tags(aws_raw):
+    df = aws_raw.copy()
+    df["resourceTags/user:environment"] = None
+    df["resourceTags/user:team"] = None
+    assert map_aws(df).to_pandas()["Tags"].isna().all()
+
+
+def test_aws_region_name_falls_back_to_region_id(aws_raw):
+    df = aws_raw.copy()
+    df["product/location"] = None
+    out = map_aws(df).to_pandas()
+    assert (out["RegionName"] == out["RegionId"]).all()
+
+
+def test_azure_unknown_region_name_falls_back_to_region_id(az_raw):
+    df = az_raw.copy()
+    df["ResourceLocation"] = "mars-north-1"
+    out = map_azure(df).to_pandas()
+    assert (out["RegionName"] == "mars-north-1").all()
