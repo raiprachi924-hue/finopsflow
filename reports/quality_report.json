@@ -3,7 +3,7 @@
     "rows_in": 100000,
     "rows_kept": 99303,
     "rows_quarantined": 697,
-    "seconds": 5.59,
+    "seconds": 5.27,
     "lenient": false,
     "input": "data/raw/focus_sample_100000.csv.gz"
   },
