@@ -7,6 +7,7 @@ Usage:
 import argparse
 from pathlib import Path
 import pandas as pd
+import pyarrow.compute as pc
 import pyarrow.parquet as pq
 from . import MAPPERS
 from ..focus_schema import OUT_SCHEMA, QUARANTINE_SCHEMA
@@ -35,6 +36,7 @@ if __name__ == "__main__":
     pq.write_table(kept.cast(OUT_SCHEMA), out / f"{a.provider}_focus.parquet", compression="zstd")
     pq.write_table(quarantined.cast(QUARANTINE_SCHEMA), out / f"{a.provider}_quarantine.parquet", compression="zstd")
     print(f"{a.provider}: {kept.num_rows + quarantined.num_rows} rows mapped | kept {kept.num_rows} | quarantined {quarantined.num_rows}")
+    print(f"  total BilledCost {pc.sum(kept['BilledCost']).as_py()} | total EffectiveCost {pc.sum(kept['EffectiveCost']).as_py()}")
     for r in quarantined.to_pylist():
         print(f"  quarantined row {r['x_SourceRowId']}: {r['x_RejectReasons']}")
     print(f"written to {out}/")
