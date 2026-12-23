@@ -16,3 +16,4 @@ outputs/*.log
 
 # Local inspection script
 /check_data.py
+/data/mapped/
