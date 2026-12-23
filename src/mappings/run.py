@@ -3,7 +3,12 @@
 Usage:
   python -m src.mappings.run --provider aws   --input tests/fixtures/aws_cur_sample.csv
   python -m src.mappings.run --provider azure --input tests/fixtures/azure_cost_details_sample.csv --lenient
+
+Options:
+  --out-dir   folder for the Parquet files (default: data/mapped)
+  --lenient   keep rows with empty mandatory fields and flag them instead of quarantining
 """
+
 import argparse
 from pathlib import Path
 import pandas as pd

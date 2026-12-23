@@ -16,3 +16,9 @@ outputs/*.log
 
 # Local inspection script
 /check_data.py
+
+# dbt
+/dbt_finops/profiles.yml
+/dbt_finops/target/
+/dbt_finops/logs/
+/dbt_finops/dbt_packages/

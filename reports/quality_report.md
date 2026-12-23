@@ -5,7 +5,7 @@
 - Rows read: **100,000**
 - Rows kept (clean): **99,303**
 - Rows quarantined: **697** (0.70%)
-- Time: 5.59s
+- Time: 5.27s
 
 ## Automatic fixes applied
 
