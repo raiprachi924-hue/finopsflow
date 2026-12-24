@@ -173,3 +173,11 @@ Run:
 
 Rows whose charge type is unknown are left empty and quarantined by the existing validation rules, never guessed.
 See `docs/aws_mapping.md` and `docs/azure_mapping.md` for every column rule, the provider-specific cost fields and the assumptions still to confirm.
+
+## Troubleshooting
+
+- **`No module named pytest` (or pandas, duckdb):** the virtual environment is not active. Run `venv\Scripts\activate` and check that the prompt starts with `(venv)`, then `pip install -r requirements.txt`.
+- **`dbt` crashes with a `mashumaro` error:** dbt does not work on Python 3.15. Create a separate environment with Python 3.12 or 3.13 (`py -3.12 -m venv C:\Users\<you>\venvs\dbt`) and install `dbt-duckdb` there.
+- **`not a git repository`:** you are in the unzipped download folder. Run Git commands only inside the cloned repository folder.
+- **`git push` returns 403:** Git is using the wrong saved GitHub login. Remove the `git:https://github.com` entry in Windows Credential Manager and sign in again.
+- **Generated files show up in `git status`:** files in `data/mapped/` are produced by the mapping command and are ignored through `.gitignore`. Do not commit them.
