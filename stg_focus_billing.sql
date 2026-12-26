@@ -1,26 +1,71 @@
-{{ config(materialized='view') }}
+-- Grain: one row per FOCUS charge line.
+-- Renames to snake_case, fixes types, labels missing dimension values and
+-- flags exact duplicates (same definition as sql/schema.sql: flagged, not deleted).
 
--- Read the existing cleaned FOCUS Parquet directly.
--- This model uses a separate DuckDB profile and does not
--- modify the repository's existing database or pipeline.
+{% set business_columns = [
+    'AvailabilityZone', 'BilledCost', 'BillingAccountId', 'BillingAccountName', 'BillingCurrency',
+    'BillingPeriodEnd', 'BillingPeriodStart', 'ChargeCategory', 'ChargeClass', 'ChargeDescription',
+    'ChargeFrequency', 'ChargePeriodEnd', 'ChargePeriodStart', 'CommitmentDiscountCategory',
+    'CommitmentDiscountId', 'CommitmentDiscountName', 'CommitmentDiscountStatus',
+    'CommitmentDiscountType', 'ConsumedQuantity', 'ConsumedUnit', 'ContractedCost',
+    'ContractedUnitPrice', 'EffectiveCost', 'InvoiceIssuerName', 'ListCost', 'ListUnitPrice',
+    'PricingCategory', 'PricingQuantity', 'PricingUnit', 'ProviderName', 'PublisherName', 'RegionId',
+    'RegionName', 'ResourceId', 'ResourceName', 'ResourceType', 'ServiceCategory', 'ServiceName',
+    'SkuId', 'SkuPriceId', 'SubAccountId', 'SubAccountName', 'Tags'
+] %}
+
+with source as (
+
+    select * from {{ source('focus', 'focus_clean') }}
+
+),
+
+flagged as (
+
+    select
+        *,
+        row_number() over (
+            partition by {{ business_columns | join(', ') }}
+            order by x_SourceRowId
+        ) > 1 as is_duplicate
+    from source
+
+)
 
 select
     cast(x_SourceRowId as varchar) as charge_line_id,
-    cast(ChargePeriodStart as date) as charge_date,
-    cast(EffectiveCost as decimal(18, 6)) as effective_cost,
-    cast(BillingCurrency as varchar) as billing_currency,
 
-    coalesce(
-        nullif(trim(cast(BillingAccountId as varchar)), ''),
-        '(not specified)'
-    ) as account_id,
+    -- timezone('UTC', ...) makes the calendar day independent of the machine's timezone
+    cast(timezone('UTC', ChargePeriodStart) as date) as charge_date,
+    timezone('UTC', ChargePeriodStart) as charge_period_start_utc,
+    timezone('UTC', ChargePeriodEnd) as charge_period_end_utc,
+    cast(timezone('UTC', BillingPeriodStart) as date) as billing_period_start_date,
+    cast(timezone('UTC', BillingPeriodEnd) as date) as billing_period_end_date,
 
-    coalesce(
-        nullif(trim(cast(ServiceCategory as varchar)), ''),
-        '(not specified)'
-    ) as service_category,
+    {{ clean_label('ProviderName') }} as provider_name,
+    {{ clean_label('BillingAccountId') }} as billing_account_id,
+    {{ clean_label('BillingAccountName') }} as billing_account_name,
+    {{ clean_label('SubAccountId') }} as sub_account_id,
+    {{ clean_label('SubAccountName') }} as sub_account_name,
+    {{ clean_label('ServiceCategory') }} as service_category,
+    {{ clean_label('ServiceName') }} as service_name,
+    {{ clean_label('RegionId') }} as region_id,
+    {{ clean_label('RegionName') }} as region_name,
+    {{ clean_label('ChargeCategory') }} as charge_category,
+    {{ clean_label('ChargeFrequency') }} as charge_frequency,
+    {{ clean_label('PricingCategory') }} as pricing_category,
+    nullif(trim(ResourceId), '') as resource_id,
+    nullif(trim(ResourceType), '') as resource_type,
+    nullif(trim(SkuId), '') as sku_id,
+    Tags as tags_json,
 
-    cast(ProviderName as varchar) as provider_name,
-    cast(ServiceName as varchar) as service_name
+    upper(trim(BillingCurrency)) as billing_currency,
+    cast(EffectiveCost as decimal(28, 11)) as effective_cost,
+    cast(BilledCost as decimal(28, 11)) as billed_cost,
+    cast(ContractedCost as decimal(28, 11)) as contracted_cost,
+    cast(ListCost as decimal(28, 11)) as list_cost,
 
-from read_parquet('../data/parquet/focus_clean.parquet')
+    x_QualityFlags as quality_flags,
+    is_duplicate
+
+from flagged

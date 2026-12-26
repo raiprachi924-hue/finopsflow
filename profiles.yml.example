@@ -1,5 +1,5 @@
-# Copy this file to profiles.yml inside this directory.
-# Run dbt commands from the dbt_finops directory.
+# Copy this file to profiles.yml in this directory (dbt_finops/) and run dbt from here.
+# The dbt database is separate from database/finops.duckdb, so Module 2 is never modified.
 finopsflow_member3:
   target: dev
   outputs:

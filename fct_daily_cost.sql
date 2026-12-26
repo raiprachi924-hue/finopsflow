@@ -1,16 +1,10 @@
-{{ config(materialized='table') }}
-
--- Grain: one row per charge date and billing currency.
--- Keep currency in the grain so costs in different currencies
--- are never added together.
+-- Grain: one row per charge date (UTC) and billing currency.
+-- Currency is part of every grain so unlike currencies are never added together.
 
 select
+    md5(concat_ws('|', cast(charge_date as varchar), billing_currency)) as daily_cost_key,
     charge_date,
     billing_currency,
-    count(*) as charge_line_count,
-    sum(effective_cost)::decimal(18, 2) as total_effective_cost,
-    avg(effective_cost)::decimal(18, 6) as average_line_cost
+    {{ cost_measures() }}
 from {{ ref('stg_focus_billing') }}
-group by
-    charge_date,
-    billing_currency
+group by charge_date, billing_currency

@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: focus
+    description: >
+      Parquet files written by scripts/convert_to_parquet.py from the Module 1 output.
+      Read directly from disk. Set FINOPS_PARQUET_DIR to use another folder.
+    config:
+      meta:
+        external_location: "read_parquet('{{ env_var('FINOPS_PARQUET_DIR', '../data/parquet') }}/{name}.parquet')"
+    tables:
+      - name: focus_clean
+        description: Validated FOCUS 1.0 charge lines. The only source of spend.
+        columns:
+          - name: x_SourceRowId
+            data_tests: [not_null, unique]
+      - name: focus_quarantine
+        description: Rows rejected by Module 1 validation. Audit only, never counted as spend.
+        columns:
+          - name: x_SourceRowId
+            data_tests: [not_null, unique]
+          - name: x_RejectReasons
+            data_tests: [not_null]

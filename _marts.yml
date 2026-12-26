@@ -1,0 +1,178 @@
+version: 2
+
+models:
+  - name: fct_daily_cost
+    description: Daily cost by billing currency.
+    columns:
+      - name: daily_cost_key
+        data_tests: [not_null, unique]
+      - name: charge_date
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_focus_billing')
+                field: charge_date
+      - name: billing_currency
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_focus_billing')
+                field: billing_currency
+      - name: charge_line_count
+        description: Number of charge lines.
+        data_tests: [not_null]
+      - name: duplicate_line_count
+        description: Lines flagged as exact duplicates.
+        data_tests: [not_null]
+      - name: total_effective_cost
+        description: Net amortized cost, all lines included.
+        data_tests: [not_null]
+      - name: total_billed_cost
+        description: Sum of BilledCost.
+        data_tests: [not_null]
+      - name: total_contracted_cost
+        description: Sum of ContractedCost.
+        data_tests: [not_null]
+      - name: total_list_cost
+        description: Sum of ListCost.
+        data_tests: [not_null]
+      - name: positive_effective_cost
+        description: Sum of positive effective cost lines.
+        data_tests: [not_null]
+      - name: negative_effective_cost
+        description: Credits and negative adjustments.
+        data_tests: [not_null]
+      - name: duplicate_effective_cost
+        description: Cost on flagged duplicates. Subtract for a deduplicated view.
+        data_tests: [not_null]
+      - name: average_line_cost
+        description: Mean effective cost per line.
+        data_tests: [not_null]
+
+  - name: agg_account_cost
+    description: Cost by provider, billing account, sub-account and currency.
+    columns:
+      - name: account_cost_key
+        data_tests: [not_null, unique]
+      - name: provider_name
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_focus_billing')
+                field: provider_name
+      - name: billing_account_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_focus_billing')
+                field: billing_account_id
+      - name: sub_account_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_focus_billing')
+                field: sub_account_id
+      - name: billing_currency
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_focus_billing')
+                field: billing_currency
+      - name: active_days
+        data_tests: [not_null]
+      - name: service_count
+        data_tests: [not_null]
+      - name: charge_line_count
+        description: Number of charge lines.
+        data_tests: [not_null]
+      - name: duplicate_line_count
+        description: Lines flagged as exact duplicates.
+        data_tests: [not_null]
+      - name: total_effective_cost
+        description: Net amortized cost, all lines included.
+        data_tests: [not_null]
+      - name: total_billed_cost
+        description: Sum of BilledCost.
+        data_tests: [not_null]
+      - name: total_contracted_cost
+        description: Sum of ContractedCost.
+        data_tests: [not_null]
+      - name: total_list_cost
+        description: Sum of ListCost.
+        data_tests: [not_null]
+      - name: positive_effective_cost
+        description: Sum of positive effective cost lines.
+        data_tests: [not_null]
+      - name: negative_effective_cost
+        description: Credits and negative adjustments.
+        data_tests: [not_null]
+      - name: duplicate_effective_cost
+        description: Cost on flagged duplicates. Subtract for a deduplicated view.
+        data_tests: [not_null]
+      - name: average_line_cost
+        description: Mean effective cost per line.
+        data_tests: [not_null]
+
+  - name: agg_service_category_cost
+    description: Cost by FOCUS service category and currency.
+    columns:
+      - name: service_category_cost_key
+        data_tests: [not_null, unique]
+      - name: service_category
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_focus_billing')
+                field: service_category
+      - name: billing_currency
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_focus_billing')
+                field: billing_currency
+      - name: active_days
+        data_tests: [not_null]
+      - name: provider_count
+        data_tests: [not_null]
+      - name: service_count
+        data_tests: [not_null]
+      - name: sub_account_count
+        data_tests: [not_null]
+      - name: charge_line_count
+        description: Number of charge lines.
+        data_tests: [not_null]
+      - name: duplicate_line_count
+        description: Lines flagged as exact duplicates.
+        data_tests: [not_null]
+      - name: total_effective_cost
+        description: Net amortized cost, all lines included.
+        data_tests: [not_null]
+      - name: total_billed_cost
+        description: Sum of BilledCost.
+        data_tests: [not_null]
+      - name: total_contracted_cost
+        description: Sum of ContractedCost.
+        data_tests: [not_null]
+      - name: total_list_cost
+        description: Sum of ListCost.
+        data_tests: [not_null]
+      - name: positive_effective_cost
+        description: Sum of positive effective cost lines.
+        data_tests: [not_null]
+      - name: negative_effective_cost
+        description: Credits and negative adjustments.
+        data_tests: [not_null]
+      - name: duplicate_effective_cost
+        description: Cost on flagged duplicates. Subtract for a deduplicated view.
+        data_tests: [not_null]
+      - name: average_line_cost
+        description: Mean effective cost per line.
+        data_tests: [not_null]

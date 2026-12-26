@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_focus_billing
+    description: Cleaned, typed and renamed FOCUS charge lines. One row per charge line.
+    columns:
+      - name: charge_line_id
+        description: Source row id.
+        data_tests: [not_null, unique]
+      - name: charge_date
+        description: UTC calendar day of ChargePeriodStart.
+        data_tests: [not_null]
+      - name: charge_period_start_utc
+        data_tests: [not_null]
+      - name: charge_period_end_utc
+        data_tests: [not_null]
+      - name: provider_name
+        data_tests: [not_null]
+      - name: billing_account_id
+        data_tests: [not_null]
+      - name: sub_account_id
+        data_tests: [not_null]
+      - name: service_category
+        description: FOCUS ServiceCategory.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['AI and Machine Learning', 'Analytics', 'Business Applications', 'Compute',
+                         'Databases', 'Developer Tools', 'Identity', 'Integration', 'Internet of Things',
+                         'Management and Governance', 'Media', 'Migration', 'Mobile', 'Multicloud',
+                         'Networking', 'Security', 'Storage', 'Web', 'Other', '(not specified)']
+      - name: charge_category
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Usage', 'Purchase', 'Tax', 'Credit', 'Adjustment']
+      - name: billing_currency
+        data_tests: [not_null]
+      - name: effective_cost
+        description: Amortized cost net of credits and discounts. The primary spend measure.
+        data_tests: [not_null]
+      - name: billed_cost
+        data_tests: [not_null]
+      - name: contracted_cost
+        data_tests: [not_null]
+      - name: list_cost
+        data_tests: [not_null]
+      - name: is_duplicate
+        description: True for the 2nd and later copies of a row identical in every business column.
+        data_tests: [not_null]
+
+  - name: stg_focus_quarantine
+    description: Rejected rows with their reasons. Never counted as spend.
+    columns:
+      - name: charge_line_id
+        data_tests: [not_null, unique]
+      - name: reject_reasons
+        data_tests: [not_null]
