@@ -17,3 +17,10 @@ outputs/*.log
 # Local inspection script
 /check_data.py
 /data/mapped/
+# dbt
+/dbt_finops/profiles.yml
+/dbt_finops/target/
+/dbt_finops/logs/
+/dbt_finops/dbt_packages/
+/database/
+/dbt_finops/profiles.yml
