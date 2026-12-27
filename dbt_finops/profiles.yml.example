@@ -1,0 +1,9 @@
+# Copy this file to profiles.yml inside this directory.
+# Run dbt commands from the dbt_finops directory.
+finopsflow_member3:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../database/finops_member3.duckdb
+      threads: 4

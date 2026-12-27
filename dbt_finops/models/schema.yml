@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: stg_focus_billing
+    description: Cleaned FOCUS billing rows sourced from the existing Parquet dataset.
+    columns:
+      - name: charge_line_id
+        tests: [not_null, unique]
+      - name: charge_date
+        tests: [not_null]
+      - name: effective_cost
+        tests: [not_null]
+      - name: billing_currency
+        tests: [not_null]
+      - name: account_id
+        tests: [not_null]
+      - name: service_category
+        tests: [not_null]
+
+  - name: fct_daily_cost
+    description: Daily effective-cost aggregation by billing currency.
+    columns:
+      - name: charge_date
+        tests: [not_null]
+      - name: billing_currency
+        tests: [not_null]
+      - name: total_effective_cost
+        tests: [not_null]
+
+  - name: agg_account_cost
+    description: Effective cost aggregated by billing account and currency.
+    columns:
+      - name: account_id
+        tests: [not_null]
+      - name: billing_currency
+        tests: [not_null]
+      - name: total_effective_cost
+        tests: [not_null]
+
+  - name: agg_service_category_cost
+    description: Effective cost aggregated by FOCUS service category and currency.
+    columns:
+      - name: service_category
+        tests: [not_null]
+      - name: billing_currency
+        tests: [not_null]
+      - name: total_effective_cost
+        tests: [not_null]
