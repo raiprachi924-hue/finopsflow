@@ -67,3 +67,13 @@ two-decimal presentation of aggregate outputs.
 Only files inside `dbt_finops/` belong to this contribution. Existing project
 files and the original DuckDB database are not changed. No existing pipeline
 command is replaced or redirected.
+
+
+## Quick start
+
+1. Go into the `dbt_finops` folder and copy `profiles.yml.example` to `profiles.yml`
+2. `dbt seed --profiles-dir .` loads the daily active users data
+3. `dbt run --profiles-dir .` builds the models
+4. `dbt test --profiles-dir .` runs all the data tests, and all of them should pass
+
+Use a Python 3.12 or 3.13 environment for dbt. dbt does not work on Python 3.15.
