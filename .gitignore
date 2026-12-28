@@ -24,3 +24,4 @@ outputs/*.log
 /dbt_finops/dbt_packages/
 /database/
 /dbt_finops/profiles.yml
+/dbt_finops/.user.yml
