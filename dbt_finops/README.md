@@ -77,3 +77,11 @@ command is replaced or redirected.
 4. `dbt test --profiles-dir .` runs all the data tests, and all of them should pass
 
 Use a Python 3.12 or 3.13 environment for dbt. dbt does not work on Python 3.15.
+
+
+## Week 3 notes (Member 1)
+
+- Added the synthetic daily active users seed (`seeds/daily_active_users.csv`, 62 rows)
+- The seed covers 2024-09-01 to 2024-10-01 because the billing sample has charges on 1 October
+- Members 2 and 4 can join on `activity_date` using `{{ ref('daily_active_users') }}`
+- Known limit: the user counts are made up and not measured, so cost per user is for demonstration only
