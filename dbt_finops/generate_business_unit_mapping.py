@@ -176,7 +176,7 @@ def save_mapping(mappings):
 
     if OUTPUT_PATH.exists():
 
-        if OUTPUT_PATH.read_bytes() == content:
+        if OUTPUT_PATH.read_text(encoding="utf-8") == content.decode("utf-8"):
             print("Existing mapping is already up to date.")
             return
 
