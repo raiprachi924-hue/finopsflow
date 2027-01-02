@@ -1,0 +1,49 @@
+version: 2
+
+seeds:
+  - name: business_unit_mapping
+    description: >
+      Reference mapping of cloud billing accounts and
+      sub-accounts to demonstration business-unit proxies.
+      These assignments are not authoritative organizational
+      ownership records.
+
+    config:
+      column_types:
+        provider_name: varchar
+        billing_account_id: varchar
+        sub_account_id: varchar
+        business_unit_id: varchar
+        business_unit_name: varchar
+        mapping_method: varchar
+
+    columns:
+      - name: provider_name
+        description: Original cloud provider name.
+        tests:
+          - not_null
+
+      - name: billing_account_id
+        description: Original billing account identifier.
+        tests:
+          - not_null
+
+      - name: sub_account_id
+        description: Original cloud sub-account identifier.
+        tests:
+          - not_null
+
+      - name: business_unit_id
+        description: Stable business-unit proxy identifier.
+        tests:
+          - not_null
+
+      - name: business_unit_name
+        description: Human-readable business-unit proxy label.
+        tests:
+          - not_null
+
+      - name: mapping_method
+        description: Method used to assign the business unit.
+        tests:
+          - not_null
